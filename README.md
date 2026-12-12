@@ -1,6 +1,6 @@
-# Macro Polo for iPhone
+# Baseline for iPhone (formerly Macro Polo)
 
-The Macro Polo website (https://macro-polo.vercel.app) in an iPhone app, plus what a website can't do:
+The Baseline website (https://macro-polo.vercel.app) in an iPhone app, plus what a website can't do:
 
 - **Apple Health sync.** Every time the app opens, and in the background when Health gets new sleep or a new
   resting heart rate, it sends sleep stages and daily heart rate variability, resting heart rate, exercise

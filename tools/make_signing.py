@@ -1,4 +1,4 @@
-"""One-time Apple setup for the Macro Polo iPhone app, run on Bill's PC. Safe to run again.
+"""One-time Apple setup for the Baseline iPhone app (formerly Macro Polo), run on Bill's PC. Safe to run again.
 
   1. Registers the app ID com.billroth.macropolo with the HealthKit capability.
   2. Reuses the "Apple Distribution" certificate already made for Thumbprint (%USERPROFILE%/.keys).
@@ -18,7 +18,7 @@ from cryptography.x509.oid import NameOID
 KEY_ID, ISSUER = "3RBBVQKRVG", "c9053e4a-c97c-4493-bd43-52803492be88"
 KEYS = pathlib.Path.home() / ".keys"
 API = "https://api.appstoreconnect.apple.com/v1"
-APP_ID, APP_NAME, PROFILE = "com.billroth.macropolo", "Macro Polo", "Macro Polo App Store"
+APP_ID, APP_NAME, PROFILE = "com.billroth.macropolo", "Baseline", "Macro Polo App Store"
 P12 = KEYS / "thumbprint-distribution.p12"
 P12_PW = KEYS / "thumbprint-distribution.password.txt"
 P8 = KEYS / f"AuthKey_{KEY_ID}.p8"
@@ -102,4 +102,4 @@ if any(a["attributes"]["bundleId"] == APP_ID for a in resp.get("data", [])):
     print("App Store Connect app record found. Ready for: gh workflow run testflight.yml")
 else:
     print(f"No App Store Connect app record yet. On appstoreconnect.apple.com: Apps, +, New App. Platform iOS, "
-          f"name Macro Polo (or any available name), language English (U.S.), bundle ID {APP_ID}, SKU macropolo, Full Access.")
+          f"name Baseline (or any available name), language English (U.S.), bundle ID {APP_ID}, SKU macropolo, Full Access.")

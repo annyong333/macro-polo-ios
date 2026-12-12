@@ -1,4 +1,4 @@
-"""Draws the Macro Polo app icon: the compass crosshair from the website's icon, with a dumbbell in place of the fork.
+"""Draws the Baseline app icon: the compass crosshair from the website's icon, with a dumbbell in place of the fork.
 
 Run: py tools/make_icon.py  (writes App/Assets.xcassets/AppIcon.appiconset/icon-1024.png)
 """

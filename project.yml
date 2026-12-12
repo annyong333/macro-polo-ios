@@ -24,14 +24,14 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: Macro Polo
+        CFBundleDisplayName: Baseline
         UILaunchScreen:
           UIColorName: LaunchBackground
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true
         ITSAppUsesNonExemptEncryption: false
-        NSHealthShareUsageDescription: Macro Polo reads your sleep, heart rate variability, resting heart rate, exercise minutes and active calories so it can show them next to your weight and workouts.
-        NSHealthUpdateUsageDescription: Macro Polo does not write anything to Apple Health.
+        NSHealthShareUsageDescription: Baseline reads your sleep, heart rate variability, resting heart rate, exercise minutes and active calories so it can show them next to your weight and workouts.
+        NSHealthUpdateUsageDescription: Baseline does not write anything to Apple Health.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.billroth.macropolo

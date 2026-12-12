@@ -1,6 +1,6 @@
 import SwiftUI
 
-// The app is the Macro Polo website in a full-screen web view, plus the parts a website can't do:
+// The app is the Baseline website in a full-screen web view, plus the parts a website can't do:
 // reading Apple Health and sending it to the site's /api/health every time the app opens
 // (and in the background when Health has new sleep).
 @main
