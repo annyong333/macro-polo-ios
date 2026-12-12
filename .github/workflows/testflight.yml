@@ -3,7 +3,7 @@ name: TestFlight upload
 # Builds the iPhone app, signs it, and uploads it to TestFlight. See docs/APPLE-SETUP.md.
 # Run manually from the Actions tab (or `gh workflow run testflight.yml`). The secrets are set by
 # tools/make_signing.py: APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64,
-# IOS_DIST_P12_B64, IOS_DIST_P12_PASSWORD, IOS_PROFILE_APP_B64.
+# IOS_DIST_P12_B64, IOS_DIST_P12_PASSWORD, IOS_PROFILE_APP_B64, IOS_PROFILE_BROADCAST_B64.
 on:
   workflow_dispatch:
 
@@ -22,6 +22,7 @@ jobs:
           D: ${{ secrets.APPLE_TEAM_ID }}
           E: ${{ secrets.IOS_DIST_P12_B64 }}
           F: ${{ secrets.IOS_PROFILE_APP_B64 }}
+          G: ${{ secrets.IOS_PROFILE_BROADCAST_B64 }}
         run: |
           missing=""
           [ -z "$A" ] && missing="$missing ASC_KEY_ID"
@@ -30,6 +31,7 @@ jobs:
           [ -z "$D" ] && missing="$missing APPLE_TEAM_ID"
           [ -z "$E" ] && missing="$missing IOS_DIST_P12_B64"
           [ -z "$F" ] && missing="$missing IOS_PROFILE_APP_B64"
+          [ -z "$G" ] && missing="$missing IOS_PROFILE_BROADCAST_B64"
           if [ -n "$missing" ]; then echo "::error::Missing repository secrets:$missing"; exit 1; fi
 
       # Apple only accepts uploads built with the newest Xcode; pick the newest one installed on the runner.
@@ -52,11 +54,12 @@ jobs:
           mkdir -p "$RUNNER_TEMP/keys"
           echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$RUNNER_TEMP/keys/AuthKey.p8"
 
-      - name: Install signing certificate and profile
+      - name: Install signing certificate and profiles
         env:
           P12_B64: ${{ secrets.IOS_DIST_P12_B64 }}
           P12_PASSWORD: ${{ secrets.IOS_DIST_P12_PASSWORD }}
           PROFILE_APP_B64: ${{ secrets.IOS_PROFILE_APP_B64 }}
+          PROFILE_BROADCAST_B64: ${{ secrets.IOS_PROFILE_BROADCAST_B64 }}
         run: |
           KC="$RUNNER_TEMP/signing.keychain-db"
           KC_PW="$(uuidgen)"
@@ -71,6 +74,7 @@ jobs:
           PROFILES="$HOME/Library/MobileDevice/Provisioning Profiles"
           mkdir -p "$PROFILES"
           echo "$PROFILE_APP_B64" | base64 --decode > "$PROFILES/macropolo-app.mobileprovision"
+          echo "$PROFILE_BROADCAST_B64" | base64 --decode > "$PROFILES/macropolo-broadcast.mobileprovision"
 
       - name: Archive (App Store signing)
         env:
@@ -87,6 +91,7 @@ jobs:
             CODE_SIGN_STYLE=Manual \
             CODE_SIGN_IDENTITY="Apple Distribution" \
             APPSTORE_PROFILE_APP="Macro Polo App Store" \
+            APPSTORE_PROFILE_BROADCAST="Baseline Broadcast App Store" \
             CURRENT_PROJECT_VERSION="${{ github.run_number }}" | tail -60
 
       - name: Export and upload to App Store Connect
@@ -108,6 +113,7 @@ jobs:
             <key>provisioningProfiles</key>
             <dict>
               <key>com.billroth.macropolo</key><string>Macro Polo App Store</string>
+              <key>com.billroth.macropolo.broadcast</key><string>Baseline Broadcast App Store</string>
             </dict>
           </dict>
           </plist>

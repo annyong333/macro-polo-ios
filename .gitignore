@@ -7,3 +7,5 @@ DerivedData/
 *.mobileprovision
 App/Info.plist
 App/MacroPolo.entitlements
+Broadcast/Info.plist
+Broadcast/Broadcast.entitlements

@@ -16,9 +16,10 @@ struct MacroPoloApp: App {
                 Color(red: 0.043, green: 0.122, blue: 0.294).ignoresSafeArea()
                 SiteView(url: HealthSync.site) { token in
                     sync.token = token
+                    SharedToken.save(token)   // lets the recording add-on send pictures
                     Task { await sync.run(reason: .appOpened) }
                 }
-                .ignoresSafeArea(edges: .bottom)
+                .ignoresSafeArea()   // the page pads itself for the notch and home indicator
                 if let note = sync.note {
                     Text(note)
                         .font(.footnote.weight(.semibold))
