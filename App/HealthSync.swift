@@ -11,7 +11,7 @@ import HealthKit
 @MainActor
 final class HealthSync: ObservableObject {
     static let shared = HealthSync()
-    static let site = URL(string: "https://macro-polo.vercel.app/")!
+    static let site = Shared.site
 
     enum Reason { case appOpened, background }
     enum SyncError: LocalizedError {

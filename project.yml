@@ -5,7 +5,7 @@ options:
     iOS: "17.0"
 settings:
   base:
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "0.2.0"
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1"
@@ -14,21 +14,28 @@ targets:
   MacroPolo:
     type: application
     platform: iOS
-    sources: [App]
+    sources: [App, Shared]
     entitlements:
       path: App/MacroPolo.entitlements
       properties:
         com.apple.developer.healthkit: true
         com.apple.developer.healthkit.access: []
         com.apple.developer.healthkit.background-delivery: true
+        keychain-access-groups: ["$(AppIdentifierPrefix)com.billroth.macropolo.shared"]   # shares the passcode with the recording add-on
+    dependencies:
+      - target: BaselineBroadcast
+        embed: true
     info:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: Baseline
+        AppIdentifierPrefix: $(AppIdentifierPrefix)
         UILaunchScreen:
           UIColorName: LaunchBackground
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true
+        UIStatusBarStyle: UIStatusBarStyleLightContent   # white clock and battery over the navy header
+        UIViewControllerBasedStatusBarAppearance: false
         ITSAppUsesNonExemptEncryption: false
         NSHealthShareUsageDescription: Baseline reads your sleep, heart rate variability, resting heart rate, exercise minutes and active calories so it can show them next to your weight and workouts.
         NSHealthUpdateUsageDescription: Baseline does not write anything to Apple Health.
@@ -38,6 +45,31 @@ targets:
         PROVISIONING_PROFILE_SPECIFIER: $(APPSTORE_PROFILE_APP)   # set only by the TestFlight workflow
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: NO
+
+  # The recording add-on: runs while the screen is being broadcast and sends a picture each time it settles.
+  BaselineBroadcast:
+    type: app-extension
+    platform: iOS
+    sources: [Broadcast, Shared]
+    entitlements:
+      path: Broadcast/Broadcast.entitlements
+      properties:
+        keychain-access-groups: ["$(AppIdentifierPrefix)com.billroth.macropolo.shared"]
+    info:
+      path: Broadcast/Info.plist
+      properties:
+        CFBundleDisplayName: Baseline
+        AppIdentifierPrefix: $(AppIdentifierPrefix)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.billroth.macropolo.broadcast
+        PROVISIONING_PROFILE_SPECIFIER: $(APPSTORE_PROFILE_BROADCAST)   # set only by the TestFlight workflow
+        GENERATE_INFOPLIST_FILE: NO
+        APPLICATION_EXTENSION_API_ONLY: YES
 
 schemes:
   MacroPolo:
