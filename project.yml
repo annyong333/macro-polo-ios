@@ -37,7 +37,7 @@ targets:
         UIStatusBarStyle: UIStatusBarStyleLightContent   # white clock and battery over the navy header
         UIViewControllerBasedStatusBarAppearance: false
         ITSAppUsesNonExemptEncryption: false
-        NSHealthShareUsageDescription: Baseline reads your sleep, heart rate variability, resting heart rate, exercise minutes and active calories so it can show them next to your weight and workouts.
+        NSHealthShareUsageDescription: Baseline reads your weight, body fat, workouts, sleep, heart rate variability, resting heart rate, exercise minutes and active calories so it can show how they move together.
         NSHealthUpdateUsageDescription: Baseline does not write anything to Apple Health.
     settings:
       base:
